@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}
+Update Reservation #{{ reservation.reservation_id }} | Hotel Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+
+    <p class="eyebrow">
+        UPDATE
+    </p>
+
+    <h1>Update Reservation #{{ reservation.reservation_id }}</h1>
+
+    <p class="muted">
+        Change the reservation status or number of guests.
+        Checking a guest in or out also updates the room status.
+    </p>
+
+</div>
+
+
+<!-- Error Message -->
+
+{% if error %}
+
+<div class="alert error" role="alert">
+    {{ error }}
+</div>
+
+{% endif %}
+
+
+<!-- Current Details -->
+
+<section class="panel">
+
+    <h2>Current Details</h2>
+
+    <dl class="details">
+
+        <dt>Guest</dt>
+        <dd>
+            {{ reservation.guest_name }}
+            ({{ reservation.guest_email }})
+        </dd>
+
+        <dt>Room</dt>
+        <dd>
+            Room {{ reservation.room_number }}
+            · {{ reservation.type_name }}
+        </dd>
+
+        <dt>Dates</dt>
+        <dd>
+            {{ reservation.check_in_date }}
+            to {{ reservation.check_out_date }}
+        </dd>
+
+        <dt>Guests</dt>
+        <dd>{{ reservation.num_guests }}</dd>
+
+        <dt>Reservation Status</dt>
+        <dd>
+            <span class="status {{ reservation.status }}">
+                {{ reservation.status.replace('_', ' ') | title }}
+            </span>
+        </dd>
+
+        <dt>Room Status</dt>
+        <dd>
+            <span class="status room-{{ reservation.room_status }}">
+                {{ reservation.room_status | title }}
+            </span>
+        </dd>
+
+    </dl>
+
+</section>
+
+
+<!-- Update Form -->
+
+<section class="panel">
+
+    <h2>Update Reservation</h2>
+
+    <form
+        method="post"
+        action="{{ url_for('manage.edit_reservation', reservation_id=reservation.reservation_id) }}"
+    >
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label for="status">Reservation Status</label>
+
+                <select id="status" name="status">
+
+                    {% for item in statuses %}
+
+                    <option
+                        value="{{ item }}"
+                        {% if form.get('status', reservation.status) == item %}selected{% endif %}
+                    >
+                        {{ item.replace('_', ' ') | title }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="num_guests">
+                    Number of Guests (max {{ reservation.capacity }})
+                </label>
+
+                <input
+                    id="num_guests"
+                    name="num_guests"
+                    type="number"
+                    min="1"
+                    value="{{ form.get('num_guests', reservation.num_guests) }}"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+            <a
+                class="secondary"
+                href="{{ url_for('manage.manage') }}"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

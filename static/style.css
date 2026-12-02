@@ -298,3 +298,136 @@ footer {
     }
 
 }
+
+/* Insert / Update feature */
+
+/* Space out the navigation links */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+/* Success / error alert boxes */
+.alert {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-weight: bold;
+    border: 1px solid;
+}
+
+.alert.success {
+    background: #dcefe7;
+    color: #1e6144;
+    border-color: #a9d6c1;
+}
+
+.alert.error {
+    background: #fbe2e2;
+    color: #963939;
+    border-color: #efb4b4;
+}
+
+/* Two-column form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 20px;
+}
+
+.form-grid .field {
+    min-width: 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* Primary action rendered as a link */
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    min-height: 42px;
+    padding: 8px 18px;
+    font-weight: bold;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+.button-link:hover {
+    background: #10525b;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+/* Small buttons inside table rows */
+.secondary.small {
+    min-height: 30px;
+    padding: 4px 12px;
+    font-size: 13px;
+}
+
+/* Row just created or updated */
+tbody tr.highlight,
+tbody tr.highlight:hover {
+    background: #e6f4f1;
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+
+/* Current details list on the edit page */
+.details {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 10px 16px;
+    margin: 0;
+}
+
+.details dt {
+    font-weight: bold;
+    color: #526574;
+    font-size: 14px;
+}
+
+.details dd {
+    margin: 0;
+}
+
+/* Room status badges */
+.status.room-available {
+    background: #dcefe7;
+    color: #1e6144;
+}
+
+.status.room-occupied {
+    background: #fff0cf;
+    color: #805708;
+}
+
+.status.room-maintenance {
+    background: #fbe2e2;
+    color: #963939;
+}
+
+@media (max-width: 760px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+}
