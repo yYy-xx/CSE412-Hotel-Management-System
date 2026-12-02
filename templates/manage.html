@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}
+Manage Reservations | Hotel Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+
+    <p class="eyebrow">
+        INSERT / UPDATE
+    </p>
+
+    <h1>Manage Reservations</h1>
+
+    <p class="muted">
+        Create new reservations and update the status
+        or guest count of existing ones.
+    </p>
+
+</div>
+
+
+<!-- Success Message -->
+
+{% if created %}
+
+<div class="alert success" role="status">
+    Reservation #{{ created }} was created.
+</div>
+
+{% elif updated %}
+
+<div class="alert success" role="status">
+    Reservation #{{ updated }} was updated.
+    {{ room_note }}
+</div>
+
+{% endif %}
+
+
+<!-- Reservation List -->
+
+<section class="panel">
+
+    <div class="results-header">
+
+        <h2>All Reservations</h2>
+
+        <div class="header-actions">
+
+            <span>
+                {{ rows | length }} reservation(s)
+            </span>
+
+            <a
+                class="button-link"
+                href="{{ url_for('manage.new_reservation') }}"
+            >
+                + New Reservation
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Room Type</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Guests</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                <tr
+                    {% if row.reservation_id in (created, updated) %}
+                    class="highlight"
+                    {% endif %}
+                >
+
+                    <td>{{ row.reservation_id }}</td>
+
+                    <td>{{ row.guest_name }}</td>
+
+                    <td>{{ row.room_number }}</td>
+
+                    <td>{{ row.type_name }}</td>
+
+                    <td>{{ row.check_in_date }}</td>
+
+                    <td>{{ row.check_out_date }}</td>
+
+                    <td>{{ row.num_guests }}</td>
+
+                    <td>
+
+                        <span class="status {{ row.status }}">
+
+                            {{ row.status.replace('_', ' ') | title }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            class="secondary small"
+                            href="{{ url_for('manage.edit_reservation', reservation_id=row.reservation_id) }}"
+                        >
+                            Update
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9" class="empty">
+
+                        No reservations yet.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

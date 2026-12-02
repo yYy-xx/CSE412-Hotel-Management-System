@@ -26,9 +26,49 @@ builds upon the hotel database developed in Phase 2.
 - Search by reservation ID
 - Filter reservations by status
 - Multi-table JOIN queries
+- Create new reservations (INSERT)
+- Update reservation status and guest count (UPDATE)
 
-Insert, update, and delete features will be
-integrated as team members complete their parts.
+The delete feature will be integrated
+when that team member completes their part.
+
+## Insert / Update Feature
+
+The Manage Reservations page lists every
+reservation, newest first, with an Update
+button on each row.
+
+### New Reservation (INSERT)
+
+Choose a guest, room, dates, number of guests,
+and a status of pending or confirmed.
+The reservation is saved in one transaction,
+and it is rejected when:
+
+- The room is under maintenance
+- The number of guests is more than the room type's capacity
+- The room already has an active (pending, confirmed,
+  or checked-in) reservation for overlapping dates
+- The check-out date is not after the check-in date.
+  The app does not check this itself: the database's
+  `chk_reservation_dates` CHECK constraint rejects the row.
+
+### Update Reservation (UPDATE)
+
+Change a reservation's status or number of guests.
+The room's status is kept in sync with the guest's stay:
+
+- Changing a reservation to checked-in marks the room as occupied
+- Changing a reservation from checked-in to any other status
+  marks the room as available
+- Rooms under maintenance are never changed
+
+### Code
+
+- `routes/manage.py` — blueprint `manage_bp`
+- `templates/manage.html` — reservation list
+- `templates/reservation_new.html` — insert form
+- `templates/reservation_edit.html` — update form
 
 ## Database Tables
 
@@ -88,6 +128,15 @@ python app.py
 Open the following URL in a web browser:
 
 http://127.0.0.1:5000
+
+Feature pages:
+
+| Page | URL |
+| --- | --- |
+| Reservation Search | http://127.0.0.1:5000/reservations |
+| Manage Reservations | http://127.0.0.1:5000/manage |
+| New Reservation | http://127.0.0.1:5000/reservations/new |
+| Update a Reservation | http://127.0.0.1:5000/reservations/31/edit (replace 31 with a reservation ID) |
 
 ## Collaboration
 

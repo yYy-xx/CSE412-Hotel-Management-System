@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}
+New Reservation | Hotel Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+
+    <p class="eyebrow">
+        INSERT
+    </p>
+
+    <h1>New Reservation</h1>
+
+    <p class="muted">
+        Book a room for a guest. The room must be free
+        for the chosen dates and large enough for the party.
+    </p>
+
+</div>
+
+
+<!-- Error Message -->
+
+{% if error %}
+
+<div class="alert error" role="alert">
+    {{ error }}
+</div>
+
+{% endif %}
+
+
+<!-- Reservation Form -->
+
+<section class="panel">
+
+    <h2>Reservation Details</h2>
+
+    <form
+        method="post"
+        action="{{ url_for('manage.new_reservation') }}"
+    >
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label for="guest_id">Guest</label>
+
+                <select id="guest_id" name="guest_id" required>
+
+                    <option value="">Choose a guest</option>
+
+                    {% for guest in guests %}
+
+                    <option
+                        value="{{ guest.guest_id }}"
+                        {% if form.get('guest_id') == guest.guest_id | string %}selected{% endif %}
+                    >
+                        {{ guest.name }} ({{ guest.email }})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="room_id">Room</label>
+
+                <select id="room_id" name="room_id" required>
+
+                    <option value="">Choose a room</option>
+
+                    {% for room in rooms %}
+
+                    <option
+                        value="{{ room.room_id }}"
+                        {% if form.get('room_id') == room.room_id | string %}selected{% endif %}
+                    >
+                        Room {{ room.room_number }}
+                        · {{ room.type_name }}
+                        · up to {{ room.capacity }} guest(s)
+                        · ${{ room.base_price }}/night
+                        {% if room.status == 'maintenance' %}(maintenance){% endif %}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="check_in_date">Check-in Date</label>
+
+                <input
+                    id="check_in_date"
+                    name="check_in_date"
+                    type="date"
+                    value="{{ form.get('check_in_date', '') }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="check_out_date">Check-out Date</label>
+
+                <input
+                    id="check_out_date"
+                    name="check_out_date"
+                    type="date"
+                    value="{{ form.get('check_out_date', '') }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="num_guests">Number of Guests</label>
+
+                <input
+                    id="num_guests"
+                    name="num_guests"
+                    type="number"
+                    min="1"
+                    value="{{ form.get('num_guests', '1') }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="status">Status</label>
+
+                <select id="status" name="status">
+
+                    {% for item in statuses %}
+
+                    <option
+                        value="{{ item }}"
+                        {% if form.get('status', 'pending') == item %}selected{% endif %}
+                    >
+                        {{ item | title }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button type="submit">
+                Create Reservation
+            </button>
+
+            <a
+                class="secondary"
+                href="{{ url_for('manage.manage') }}"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

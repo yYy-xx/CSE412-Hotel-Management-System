@@ -4,12 +4,14 @@ from flask import Flask, redirect, url_for, render_template
 import psycopg2
 
 from routes.search import search_bp
+from routes.manage import manage_bp
 
 def create_app():
 
     app = Flask(__name__)
 
     app.register_blueprint(search_bp)
+    app.register_blueprint(manage_bp)
 
     # Register additional feature blueprints here
 
